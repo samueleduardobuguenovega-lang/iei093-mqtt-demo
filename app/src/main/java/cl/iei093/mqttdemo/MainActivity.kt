@@ -108,10 +108,13 @@ class MainActivity : AppCompatActivity(), MqttManager.Listener {
     }
 
     private fun showConnectionState(connected: Boolean) {
-        statusText.setText(if (connected) R.string.status_connected else R.string.status_disconnected)
         statusText.setTextColor(
             getColor(if (connected) R.color.status_connected else R.color.status_disconnected)
         )
+        // The connected label carries the broker URI, so the caller sets it.
+        if (!connected) {
+            statusText.setText(R.string.status_disconnected)
+        }
         connectButton.isEnabled = !connected
         disconnectButton.isEnabled = connected
         subscribeButton.isEnabled = connected
