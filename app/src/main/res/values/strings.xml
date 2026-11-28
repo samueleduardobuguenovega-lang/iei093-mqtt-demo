@@ -1,0 +1,38 @@
+<resources>
+    <string name="app_name">MQTT Demo</string>
+
+    <string name="label_broker">Broker MQTT</string>
+    <string name="label_topic">Topic de suscripción</string>
+    <string name="label_message">Mensaje a publicar</string>
+    <string name="label_log">Registro de eventos</string>
+
+    <string name="action_connect">Conectar</string>
+    <string name="action_disconnect">Desconectar</string>
+    <string name="action_subscribe">Suscribirse</string>
+    <string name="action_publish">Publicar</string>
+    <string name="action_clear">Limpiar</string>
+
+    <string name="default_broker">tcp://test.mosquitto.org:1883</string>
+    <string name="default_topic">test/topic</string>
+    <string name="default_message">hola desde Android</string>
+
+    <string name="status_disconnected">Desconectado</string>
+    <string name="status_connected">Conectado a %1$s</string>
+    <string name="status_connecting">Conectando…</string>
+    <string name="status_connection_lost">Conexión perdida: %1$s</string>
+
+    <string name="log_connected">Conectado a %1$s (QoS por defecto)</string>
+    <string name="log_disconnected">Desconectado</string>
+    <string name="log_subscribed">Suscrito a %1$s con QoS %2$d</string>
+    <string name="log_received">Recibido en %1$s (QoS %2$d): %3$s</string>
+    <string name="log_published">Publicado en %1$s (QoS %2$d): %3$s</string>
+    <string name="log_error">Error: %1$s</string>
+    <string name="log_session_ready">Conexión establecida</string>
+    <string name="log_subscribed_ready">Suscripción confirmada por el broker</string>
+
+    <string name="error_empty_broker">Escribe la URI del broker, por ejemplo tcp://test.mosquitto.org:1883</string>
+    <string name="error_invalid_topic">Topic inválido: al publicar no se permiten los comodines + ni #</string>
+    <string name="error_invalid_filter">Filtro inválido: + y # solo valen como nivel completo, y # debe ir al final</string>
+    <string name="error_empty_message">Escribe un mensaje antes de publicar</string>
+    <string name="error_not_connected">Primero conéctate al broker</string>
+</resources>

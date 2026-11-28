@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="status_connected">#1B5E20</color>
+    <color name="status_disconnected">#B00020</color>
+    <color name="status_connecting">#8A6D00</color>
+    <color name="log_background">#F2F2F2</color>
+</resources>

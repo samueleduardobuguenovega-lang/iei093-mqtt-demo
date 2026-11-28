@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.MqttDemo" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#1B5E20</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#00695C</item>
+    </style>
+</resources>
