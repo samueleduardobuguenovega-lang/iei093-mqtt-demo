@@ -78,13 +78,3 @@ Central con una sola dependencia. Lo que pide la pauta —conectar, suscribir, r
 Nota: **no** hace falta `android:usesCleartextTraffic="true"`. Esa bandera solo afecta tráfico
 HTTP; MQTT sobre `tcp://` usa un socket propio. Para cifrar, usa `ssl://test.mosquitto.org:8883`.
 
-## Preguntas de cierre (guía para redactar)
-
-- **Qué aprendiste**: modelo publicación/suscripción; rol del broker como intermediario;
-  diferencia entre topic, filtro con comodines (`+`, `#`) y mensaje; qué significa QoS 0/1/2
-  en garantías de entrega; ciclo de vida de la conexión y reconexión automática.
-- **Dónde aplicarlo**: IoT y domótica (sensores y actuadores), telemetría industrial,
-  notificaciones en tiempo real, apps de monitoreo con ancho de banda limitado.
-- **¿Pudiste conectarte?**: descríbelo con la evidencia del registro de la app
-  (hora de conexión, suscripción confirmada, mensaje recibido) y el resultado del test
-  `MqttManagerIntegrationTest`.
