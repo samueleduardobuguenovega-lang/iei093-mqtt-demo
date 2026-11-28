@@ -193,8 +193,14 @@ class MainActivity : AppCompatActivity(), MqttManager.Listener {
     }
 
     private companion object {
-        /** QoS 1 so the broker confirms reception, which the log then shows. */
-        const val SUBSCRIBE_QOS = 1
+        /**
+         * QoS de la suscripcion: 0, igual que en la pauta
+         * (`client.subscribe("test/topic", 0)`). El broker rebaja a 0 la
+         * entrega aunque el mensaje se publique con QoS 1.
+         */
+        const val SUBSCRIBE_QOS = 0
+
+        /** QoS de la publicacion: 1 para que el broker confirme la recepcion. */
         const val PUBLISH_QOS = 1
         const val MAX_LOG_LINES = 200
     }

@@ -40,6 +40,7 @@ class MqttManager(private val listener: Listener) {
     fun connect(uri: String, clientId: String) {
         if (isConnected) return
         close()
+        Log.i(TAG, "Connecting to $uri (clientId=$clientId)")
 
         try {
             val newClient = MqttAsyncClient(uri, clientId, MemoryPersistence())
@@ -75,8 +76,10 @@ class MqttManager(private val listener: Listener) {
             return
         }
         try {
+            Log.d(TAG, "Subscribing to $filter (QoS $qos)")
             current.subscribe(filter, qos, null, object : IMqttActionListener {
                 override fun onSuccess(asyncActionToken: IMqttToken?) {
+                    Log.d(TAG, "Subscribed to $filter (QoS $qos)")
                     listener.onSubscribed(filter, qos)
                 }
 
@@ -96,12 +99,14 @@ class MqttManager(private val listener: Listener) {
             return
         }
         try {
+            Log.d(TAG, "Publishing to $topic (QoS $qos): $payload")
             val message = MqttMessage(payload.toByteArray(Charsets.UTF_8)).apply {
                 this.qos = qos
                 isRetained = false
             }
             current.publish(topic, message, null, object : IMqttActionListener {
                 override fun onSuccess(asyncActionToken: IMqttToken?) {
+                    Log.d(TAG, "Published to $topic (QoS $qos)")
                     listener.onMessagePublished(topic, payload, qos)
                 }
 
@@ -156,16 +161,22 @@ class MqttManager(private val listener: Listener) {
 
     private fun buildCallback(uri: String) = object : MqttCallbackExtended {
         override fun connectComplete(reconnect: Boolean, serverURI: String?) {
+            Log.i(TAG, "Connected to $uri (reconnect=$reconnect)")
             if (reconnect) listener.onReconnected(uri) else listener.onConnected(uri)
         }
 
         override fun connectionLost(cause: Throwable?) {
-            listener.onConnectionLost(cause?.message ?: "sin detalle")
+            val reason = cause?.message ?: "sin detalle"
+            Log.w(TAG, "Connection lost: $reason")
+            listener.onConnectionLost(reason)
         }
 
         override fun messageArrived(topic: String?, message: MqttMessage?) {
             if (topic == null || message == null) return
             val payload = String(message.payload, Charsets.UTF_8)
+            // The guideline asks to watch the receptor in the logs: this line is
+            // what Logcat shows for every inbound message.
+            Log.d(TAG, "Message on $topic (QoS ${message.qos}): $payload")
             listener.onMessageReceived(topic, payload, message.qos)
         }
 
@@ -175,6 +186,6 @@ class MqttManager(private val listener: Listener) {
     }
 
     private companion object {
-        const val TAG = "MqttManager"
+        const val TAG = "MQTT"
     }
 }

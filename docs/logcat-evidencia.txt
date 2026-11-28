@@ -1,0 +1,7 @@
+Logcat de la app durante la prueba con cliente externo (tag MQTT)
+
+11-28 09:36:14.249  3229  3229 I MQTT    : Connecting to tcp://test.mosquitto.org:1883 (clientId=paho42693873600)
+11-28 09:36:15.929  3229  4287 I MQTT    : Connected to tcp://test.mosquitto.org:1883 (reconnect=false)
+11-28 09:36:21.321  3229  3229 D MQTT    : Subscribing to test/topic (QoS 0)
+11-28 09:36:21.562  3229  4287 D MQTT    : Subscribed to test/topic (QoS 0)
+11-28 09:36:26.255  3229  4287 D MQTT    : Message on test/topic (QoS 0): mensaje desde cliente externo
