@@ -41,6 +41,8 @@ Sin Android Studio, por consola:
 
 ## Uso de la app
 
+![Captura de la app conectada al broker](docs/captura-emulador.png)
+
 1. **Broker**: viene `tcp://test.mosquitto.org:1883`. Puedes usar cualquier broker propio.
 2. **Conectar** → el estado pasa a "Conectado a tcp://test.mosquitto.org:1883".
 3. **Topic de suscripción**: viene `test/topic`. Botón **Suscribirse**.
